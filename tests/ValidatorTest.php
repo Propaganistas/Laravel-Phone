@@ -102,6 +102,20 @@ class ValidatorTest extends TestCase
     }
 
     #[Test]
+    public function it_ignores_non_string_country_field_values()
+    {
+        $this->assertFalse($this->validate(
+            ['field' => '012345678', 'field_country' => ['BE']],
+            ['field' => new Phone]
+        )->passes());
+
+        $this->assertFalse($this->validate(
+            ['field' => '012345678', 'some_country' => ['BE']],
+            ['field' => (new Phone)->countryField('some_country')]
+        )->passes());
+    }
+
+    #[Test]
     public function it_validates_country_field_case_insensitive()
     {
         $this->assertTrue($this->validate(

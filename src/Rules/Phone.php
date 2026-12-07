@@ -167,7 +167,9 @@ class Phone implements DataAwareRule, ValidationRule
     protected function getCountryFieldValue(string $attribute): ?string
     {
         // Using Arr::get() enables support for nested data.
-        return Arr::get($this->data, $this->countryField ?: $attribute.'_country');
+        $value = Arr::get($this->data, $this->countryField ?: $attribute.'_country');
+
+        return is_string($value) ? $value : null;
     }
 
     protected function isDataKey($attribute): bool
